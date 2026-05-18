@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Мирний атом</title>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        /* ФОН НА ВЕСЬ ЭКРАН */
+        body {
+            background: url("images/background.jpg") no-repeat center center fixed;
+            background-size: cover;
+            position: relative;
+        }
+
+        /* затемнение фона */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: -1;
+        }
+
+        /* ШАПКА */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        /* СЕТКА КАРТОЧЕК */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* КАРТОЧКИ */
+        .card {
+            background: rgba(20, 20, 20, 0.75);
+            padding: 25px 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            background: rgba(30, 30, 30, 0.85);
+            border-color: #38bdf8;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: #38bdf8;
+        }
+
+        .short {
+            opacity: 0.7;
+            margin-bottom: 0;
+        }
+
+        /* СТИЛИ СТРАНИЦЫ С ПОДРОБНЫМ ТЕКСТОМ */
+        .page {
+            display: none; /* По умолчанию скрыты */
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 40px;
+            background: rgba(15, 15, 15, 0.9);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            line-height: 1.6;
+        }
+
+        /* Картинки внутри вкладок */
+        .page-img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .page h1 {
+            color: #38bdf8;
+            margin-top: 0;
+            font-size: 2rem;
+        }
+
+        .page p {
+            color: #cbd5e1;
+            font-size: 1.1rem;
+        }
+
+        /* Кнопка "Назад" */
+        .page button {
+            margin-top: 30px;
+            padding: 12px 24px;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            background-color: #38bdf8;
+            color: #000;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+
+        .page button:hover {
+            background-color: #0ea5e9;
+            transform: translateY(-2px);
+        }
+
+        /* ВОДЯНОЙ ЗНАК */
+        .watermark {
+            position: fixed;
+            bottom: 10px;
+            right: 15px;
+            font-size: 12px;
+            color: white;
+            opacity: 0.18;
+            font-style: italic;
+            pointer-events: none;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+<div id="main-grid">
+    <header class="hero">
+        <h1>Мирний атом</h1>
+        <p>Натисни на картку, щоб дізнатися більше</p>
+    </header>
+
+    <div class="grid">
+        <div class="card" onclick="openPage('page-atom')">
+            <h2>Атом</h2>
+            <p class="short">Основна частинка речовини</p>
+        </div>
+
+        <div class="card" onclick="openPage('page-nuclear')">
+            <h2>Ядерна енергія</h2>
+            <p class="short">Фізика поділу атомного ядра</p>
+        </div>
+
+        <div class="card" onclick="openPage('page-oppenheimer')">
+            <h2>Оппенгеймер</h2>
+            <p class="short">Батько атомної бомби</p>
+        </div>
+
+        <div class="card" onclick="openPage('page-manhattan')">
+            <h2>Манхеттенський проєкт</h2>
+            <p class="short">Секретна програма розробки</p>
+        </div>
+
+        <div class="card" onclick="openPage('page-chernobyl')">
+            <h2>Чорнобиль</h2>
+            <p class="short">Катастрофа на ЧАЕС 1986 року</p>
+        </div>
+
+        <div class="card" onclick="openPage('page-reactor')">
+            <h2>Ядерний реактор</h2>
+            <p class="short">Керування ланцюговою реакцією</p>
+        </div>
+
+        <div class="card" onclick="openPage('page-hiroshima')">
+            <h2>Хіросіма</h2>
+            <p class="short">Трагедія 6 серпня 1945 року</p>
+        </div>
+
+        <div class="card" onclick="openPage('page-nagasaki')">
+            <h2>Нагасакі</h2>
+            <p class="short">Друге бомбардування Японії</p>
+        </div>
+    </div>
+</div>
+
+<div id="page-atom" class="page">
+    <img src="images/atom.jpg" alt="Атом" class="page-img">
+    <h1>Що таке атом?</h1>
+    <p>Атом складається з позитивно зарядженого ядра (протони та нейтрони) і хмари негативно заряджених електронів навколо нього. Весь наш Всесвіт побудований з цих мікроскопічних цеглинок. Розуміння внутрішньої будови атома відкрило шлях до використання колосальної прихованої енергії.</p>
+    <button onclick="goBack()">Повернутися назад</button>
+</div>
+
+<div id="page-nuclear" class="page">
+    <img src="images/nuclear.jpg" alt="Ядерна енергія" class="page-img">
+    <h1>Ядерна енергія</h1>
+    <p>Ядерна енергія — це потужна внутрішня сила, що вивільняється при розщепленні важких атомних ядер (наприклад, урану) або при злитті легких ядер. При поділі одного грама урану виділяється стільки ж енергії, скільки при спалюванні кількох тонн вугілля або нафти.</p>
+    <button onclick="goBack()">Повернутися назад</button>
+</div>
+
+<div id="page-oppenheimer" class="page">
+    <img src="images/oppenheimer.jpg" alt="Роберт Оппенгеймер" class="page-img">
+    <h1>Роберт Оппенгеймер</h1>
+    <p>Дж. Роберт Оппенгеймер — видатний американський фізик-теоретик, науковий керівник секретної Лос-Аламоської лабораторії. Його часто називають "батьком атомної бомби" за вирішальну роль у координації вчених під час створення першої в світі ядерної зброї.</p>
+    <button onclick="goBack()">Повернутися назад</button>
+</div>
+
+<div id="page-manhattan" class="page">
+    <img src="images/manhattan_project.jpg" alt="Манхеттенський проєкт" class="page-img">
+    <h1>Манхеттенський проєкт</h1>
+    <p>Це кодова назва надсекретної програми США, Великої Британії та Канади з розробки ядерної зброї під час Другої світової війни. Проєкт об'єднав найкращі наукові уми планети та колосальні ресурси, назавжди змінивши військову історію людства.</p>
+    <button onclick="goBack()">Повернутися назад</button>
+</div>
+
+<div id="page-chernobyl" class="page">
+    <img src="images/chernobyl.jpg" alt="Чорнобиль" class="page-img">
+    <h1>Чорнобильська катастрофа</h1>
+    <p>26 квітня 1986 року на Чорнобильській АЕС в Україні відбувся вибух четвертого енергоблоку. Це найбільша аварія в історії мирного атома, яка спричинила серйозне радіоактивне забруднення величезних територій і змусила людство кардинально переглянути стандарти безпеки.</p>
+    <button onclick="goBack()">Повернутися назад</button>
+</div>
+
+<div id="page-reactor" class="page">
+    <img src="images/reactor.jpg" alt="Ядерний реактор" class="page-img">
+    <h1>Ядерний реактор</h1>
+    <p>Ядерний реактор — це складний пристрій, у якому під суворим контролем інженерів підтримується керована ланцюгова реакція поділу ядер. Виділене тепло перетворює воду на пару, яка обертає гігантські турбіни для виробництва чистої електроенергії.</p>
+    <button onclick="goBack()">Повернутися назад</button>
+</div>
+
+<div id="page-hiroshima" class="page">
+    <img src="images/hiroshima.jpg" alt="Хіросіма" class="page-img">
+    <h1>Трагедія Хіросіми</h1>
+    <p>6 серпня 1945 року бомбардувальник США скинув першу в історії бойову атомну бомбу на японське місто Хіросіма. Жахливі руйнування та миттєва загибель десятків тисяч мирних жителів показали світові, яку страшну силу приховує в собі некероване розщеплення атома.</p>
+    <button onclick="goBack()">Повернутися назад</button>
+</div>
+
+<div id="page-nagasaki" class="page">
+    <img src="images/nagasaki.jpg" alt="Нагасакі" class="page-img">
+    <h1>Бомбардування Нагасакі</h1>
+    <p>Через три дні після Хіросіми, 9 серпня 1945 року, друга атомна бомба була скинута на місто Нагасакі. Цей подвійний удар призвів до капітуляції Японії та закінчення Другої світової війни, водночас розпочавши епоху ядерного стримування та холодної війни.</p>
+    <button onclick="goBack()">Повернутися назад</button>
+</div>
+
+<div class="watermark">
+    Виконав студент: Солоп Денис Олександрович
+</div>
+
+<script>
+    function openPage(id) {
+        // Скрываем главную страницу с карточками
+        document.getElementById("main-grid").style.display = "none";
+
+        // Скрываем абсолютно все страницы (на всякий случай)
+        let pages = document.querySelectorAll(".page");
+        pages.forEach(p => p.style.display = "none");
+
+        // Показываем конкретную нужную страницу по её ID
+        document.getElementById(id).style.display = "block";
+        
+        // Скроллим вверх, чтобы текст читался с начала
+        window.scrollTo(0, 0);
+    }
+
+    function goBack() {
+        // Скрываем все внутренние страницы
+        let pages = document.querySelectorAll(".page");
+        pages.forEach(p => p.style.display = "none");
+
+        // Показываем обратно сетку карточек
+        document.getElementById("main-grid").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
